@@ -2,7 +2,7 @@
 // bottom to top in assembly order with numbered callouts (numbers = the steps in README.md "Step 3").
 //   openscad -o 34_render_turret_to_lid_exploded.png --imgsize=1400,2000 --colorscheme=Tomorrow \
 //            --camera=0,0,360,64,0,205,1700 --projection=p 34_turret_to_lid_exploded.scad
-include <../../parts/base_v4.scad>
+include <../../../parts/base_v4.scad>
 part = "none";  show_cowl = false;
 VPR = [64, 0, 205];                                   // keep in step with --camera (callouts face the camera)
 

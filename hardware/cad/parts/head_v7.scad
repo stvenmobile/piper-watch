@@ -7,16 +7,23 @@
 //            floor, all four corners rounded (r 24) seen from the front. Open at the back. 160 wide (197 over the pods) x 53 deep x ~146 tall, centred over the pan axis.
 //            Prints front face down, no supports.
 //   BACK     the back panel: sits flush in the open back on 4 corner bosses, 4 x M3 into heat-set inserts.
-//   CAMSTRAP holds the C920's bare board on its seat (2 x M2 self-tapping), as on head v6.
+//   CAMSTRAP holds the C920's bare board on its seat: 2 x M2.5 x 6 into heat-set inserts in the strap bosses.
 // The panel (screen facing forward, USB-C ports on the left seen from the front) is held by 4 x M3 x 8 through its
 // own holes into bosses behind the front wall; its glass rests on the wall's inner face. The camera looks 4 deg up.
 // Width: 160 leaves only 11.5 mm beside the panel's USB-C edge, too little for the right-angle plug in the upper
-// (UART) jack: the head is wider in the middle - a hollow pod each side (ear_style smooth or ribbed) gives it 30 mm
-// past the board's edge. Add-ons: stepped ear cups on the pods with antenna stalks.
-// part = "v7_view" | "v7_head" | "v7_back" | "v7_camstrap" | "v7_top" | "v7_ear" | "v7_ball" | "v7_stalk"
+// (UART) jack: the head is wider in the middle - a hollow pod each side (ear_style smooth or ribbed) gives it 16 mm
+// past the board's edge. Add-ons: two-step ear cups on the pods, their antenna sockets filled with v7_plug pins.
+// part = "v7_view" | "v7_head" | "v7_back" | "v7_camstrap" | "v7_top" | "v7_ear" | "v7_ball" | "v7_stalk" | "v7_plug"
 //
-// Version 0.6.1 - created 2026-11-26, last modified 2026-11-27
+// Version 0.7.1 - created 2026-11-26, last modified 2026-11-29
 // History:
+//   0.7.1  2026-11-29  Header comment brought up to date (pods 16 mm, no antennas). No geometry change.
+//   0.7.0  2026-11-28  Minimal size after the first print (it looked too big): pods 14 mm narrower each side
+//                      (16 mm clear past the board's edge - the plug in hand fits), chin 10 mm shorter
+//                      (floor to panel 16), the camera seat's top meets the top wall (top margin 12 -> 5.7).
+//                      About 169 wide over the pods x 130 tall. v7_plug: pins to fill the ears' antenna sockets.
+//   0.6.2  2026-11-27  Camera strap bosses take M2.5 heat-set inserts (were M2 self-tapping pilots): boss d 6.6,
+//                      strap holes M2.5 clearance.
 //   0.6.1  2026-11-27  Chin 6 mm taller (floor to panel 26, H 146.3); everything above moves up with it.
 //                      Ear antenna stalks 40 long (were 30).
 //   0.6.0  2026-11-27  Back to built-in pods (0.4.0's idea; the bolt-on pills of 0.5.0 are dropped: they couldn't
@@ -56,9 +63,12 @@ W = 160;  D = 53;                              // width, depth (centred on the p
 wt = 2.5;                                      // shell wall
 rb = 24;  rt = 24;                             // corner radii seen from the front: bottom, top
 hz0 = tp_z + tp_t;                             // head's underside, on the plate
-mb = 26;                                       // floor to the panel's bottom edge (a bigger chin: was 20)
-gap_b = 5;  cam_board = [82, 23];  tm = 12;    // panel -> camera board, the C920 board, top margin
-H = mb + cp5_board[1] + gap_b + cam_board[1] + tm;   // 146.3
+mb = 16;                                       // floor to the panel's bottom edge (minimal: was 26, then 20)
+gap_b = 5;  cam_board = [82, 23];            // panel -> camera board, the C920 board
+seat_up = 3;                                   // the camera seat reaches this far above (and below) the board
+// top margin, lens centre -> outer top: the seat's top front corner (tilted) meets the top wall's inner face
+tm = (cam_board[1] / 2 + seat_up) * cos(4) + 3 * sin(4) + wt - cam_board[1] / 2;   // 5.7 (was 12)
+H = mb + cp5_board[1] + gap_b + cam_board[1] + tm;   // ~130
 yf = D / 2;  yi = yf - wt;                     // front face, front wall's inner face (the glass rests on it)
 pz = hz0 + mb;                                 // panel board's bottom edge
 px = -cp5_board[0] / 2;                        // panel board's left edge seen from behind (x = model x + px)
@@ -96,14 +106,14 @@ module body2d(off = 0) hull() {
 // ---- ears ----------------------------------------------------------------------------------------------------------
 // The head is wider in the middle: a hollow pod on each side, through the full depth (a prism along y: prints with
 // no overhang, front face down; the back panel takes its outline), centred on the space a right-angle USB-C plug in
-// the UPPER (UART) jack needs - with room for common cables, not just the one in hand (25 out from the board's edge,
-// 7 thick, cable down ~32): inside, the pod reaches 30 past the board's edge over 40+ of height, from 9.5 above the
-// jack's centre down. The left pod is the mirror image. The ears themselves are add-on parts (below).
+// the UPPER (UART) jack needs. Minimal since 0.7.0: inside, the pod reaches 16 past the board's edge (tried in the
+// first print: the plug in hand fits easily; 0.6.x gave 30 for any common cable). Centred 9.5 above the jack's
+// centre - 20. The left pod is the mirror image. The ears themselves are add-on parts (below).
 ear_style = "smooth";                          // "ribbed" | "smooth": grooves along the pod's outer face, or none
 jack = [cp5_board[0] / 2, 15.4, pz + cp5_usbc[1][1] + cp5_usbc_sz[1] / 2];   // upper jack: board edge x, centre y, z
 ear_zc = jack[2] + 9.5 - 20;                   // pod centre height: the 40 tall plug + cable space, centred (z ~77.5)
 ear_rib = [3, 4, 1.2, 12];                     // ribbed: grooves - count, height, depth, pitch
-ear_out = jack[0] + 30 + wt + (ear_style == "ribbed" ? ear_rib[2] : 0);   // pod's outer face x (98.5, ribbed 99.7)
+ear_out = jack[0] + 16 + wt + (ear_style == "ribbed" ? ear_rib[2] : 0);   // pod's outer face x (84.5): 16 clear inside
 ear_h = 50;                                    // outer face height
 ear_fl = tan(30);                              // flanks: they widen by this per mm towards the wall
 ear_btn = [26, 16, 5, 10];                     // button: base d, top d (45 deg: (26 - 16) / 2 = 5 proud), height, dimple d
@@ -126,6 +136,7 @@ cup = [[30, 8, 1.5], [20, 1, 0]];             // ear cup steps: diameter, height
 cup_scr = [[-6, -9], [6, -9]];                 // ear screws, cup frame (x = down, y): global y -9, z ear_zc -+ 6
 sock = [4.2, 10];                              // antenna sockets: d, depth
 stalk = [3.9, 40];                             // printed stalks: d, length
+plug_d = [3.6, 3.8, 4.0];                      // socket plugs (v7_plug): 3 sizes to try, glue in, end flush with the rim
 ball = [13, 1.5];                              // ball: d, flat cut at the bottom
 module chamf_cyl(d, h, c) union() { cylinder(d = d, h = h - c, $fn = 96); translate([0, 0, h - c - 0.01]) cylinder(d1 = d, d2 = d - 2 * c, h = c + 0.01, $fn = 96); }
 module cup_local() difference() {                // back face on z = 0, axis +z; "up" is -x
@@ -188,11 +199,11 @@ module head7() difference() {
         }
         // camera seat: a block behind the brow, its back face tilted with the camera
         intersection() {
-            camf() translate([-cam_board[0] / 2 - 9, cy_seat, -cam_board[1] / 2 - 3]) cube([cam_board[0] + 18, 3 - cy_seat, cam_board[1] + 6]);
+            camf() translate([-cam_board[0] / 2 - 9, cy_seat, -cam_board[1] / 2 - seat_up]) cube([cam_board[0] + 18, 3 - cy_seat, cam_board[1] + 2 * seat_up]);
             ey(-yf, yf) head2d(0.01);
         }
         // camera strap bosses, from the seat back to the board's back face
-        for (sx = [-1, 1]) camf() translate([sx * xcs7, cy_seat + 0.5, 0]) rotate([90, 0, 0]) cylinder(d = 6, h = cy_seat + 0.5 - cy_bb - 0.2, $fn = 32);
+        for (sx = [-1, 1]) camf() translate([sx * xcs7, cy_seat + 0.5, 0]) rotate([90, 0, 0]) cylinder(d = 6.6, h = cy_seat + 0.5 - cy_bb - 0.2, $fn = 32);
         // back panel bosses, each on a gusset to the nearest wall (floor or top): the gusset's root on the wall is
         // bk_fl wide and runs forward of the boss, so the boss's front end rises from the wall at 45 deg as printed
         // (front face down) - no supports - and the root is wider than the boss for strength
@@ -211,7 +222,7 @@ module head7() difference() {
         translate([-cube_w / 2 - 0.2, cy_bf - 1, -cube_w / 2 - 0.2]) cube([cube_w + 0.4, cube_h + 1 + 0.2, cube_w + 0.4]);
         translate([0, 1, 0]) rotate([90, 0, 0]) cylinder(d = 11 + 0.6 + cal_hole, h = 6, $fn = 48);
         translate([0, 0.01, 0]) rotate([90, 0, 0]) cylinder(d1 = 11.6 + cal_hole + 2 * wt, d2 = 11.6 + cal_hole, h = wt, $fn = 48);
-        for (sx = [-1, 1]) translate([sx * xcs7, cy_bb - 1, 0]) rotate([-90, 0, 0]) cylinder(d = 1.6, h = 7.5, $fn = 16);   // M2 pilots
+        for (sx = [-1, 1]) translate([sx * xcs7, cy_bb - 0.2 - 0.01, 0]) rotate([-90, 0, 0]) cylinder(d = insert_m25[0], h = insert_m25[1] + 0.5, $fn = 24);   // M2.5 insert bores, from the strap side
     }
     // panel screws: M3 x 8 cut their own thread (tap_m3), blind: they stop 1 mm short of the front face. Snug only.
     for (h = cp5_holes) translate([h[0] + px, yboss - 1, h[1] + pz]) rotate([-90, 0, 0]) cylinder(d = tap_m3[0], h = 1 + (yi - yboss) + wt - 1, $fn = 24);
@@ -231,7 +242,7 @@ module back7() difference() {
 
 module camstrap_flat() difference() {                                                                   // flat, as printed
     translate([-xcs7 - 4, -4, 0]) cube([2 * xcs7 + 8, 8, 2.5]);
-    for (sx = [-1, 1]) translate([sx * xcs7, 0, -1]) cylinder(d = 2.4 + cal_hole, h = 4.5, $fn = 16);
+    for (sx = [-1, 1]) translate([sx * xcs7, 0, -1]) cylinder(d = 2.9 + cal_hole, h = 4.5, $fn = 16);       // M2.5 clearance
 }
 module camstrap7() camf() translate([0, cy_bb, 0]) rotate([90, 0, 0]) camstrap_flat();                 // in place: against the board's back
 
@@ -252,8 +263,7 @@ if (part == "v7_view") {
         color("#2a2d31") head7();
         color("#8a9099") ears7();
         color("#c8a040") for (r = [0, 180]) rotate([0, 0, r]) translate([ear_out + cup[0][1], 0, ear_zc]) rotate([0, 90, 0]) cylinder(d = cup[1][0], h = cup[1][1] + 0.02, $fn = 96);   // the front step, other colour
-        color("#8a9099") { for (r = [0, 180]) rotate([0, 0, r]) translate([ear_out + cup[0][1] / 2, 0, ear_zc + cup[0][0] / 2 - sock[1] + 2]) cylinder(d = stalk[0], h = stalk[1], $fn = 24); }
-        color("#b0b6bf") { for (r = [0, 180]) rotate([0, 0, r]) translate([ear_out + cup[0][1] / 2, 0, ear_zc + cup[0][0] / 2 - sock[1] + 2 + stalk[1] - 5 - ball[1]]) ball_local(); }
+        // (antennas dropped 0.7.0: the ears' sockets are filled with v7_plug; v7_stalk / v7_ball stay available)
         color("#3a3e44") back7();
         color("#6b8fb5") camstrap7();
         panel7();
@@ -266,4 +276,6 @@ if (part == "v7_back") translate([0, 0, yf]) rotate([90, 0, 0]) back7();        
 if (part == "v7_camstrap") camstrap_flat();
 if (part == "v7_ear") cup_local();                                                                         // back face down, print 2
 if (part == "v7_ball") ball_local();                                                                       // flat down, print 2
+if (part == "v7_plug") for (i = [0 : 5]) translate([(i % 3) * 8, floor(i / 3) * 8, 0])                // upright, 2 each of 3 sizes
+    cylinder(d = plug_d[i % 3], h = sock[1] - 0.2, $fn = 32);
 if (part == "v7_stalk") for (i = [0 : 1]) translate([i * 8, 0, 0]) cylinder(d = stalk[0], h = stalk[1], $fn = 24);   // upright, 2

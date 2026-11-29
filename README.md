@@ -9,13 +9,13 @@ the printed base and runs all the software (speech, vision, the head link). Two 
 move the head; the Orin drives them directly over USB through a Waveshare bus servo adapter. A
 **XIAO ESP32-S3** in the turret drives the mouth.
 
-> **Status (2026-11-26):** version 1 is **built and working**: the tilting head (v6) with the OLED mouth and the
-> webcam, on the pan/tilt turret (photos below). A second head, pan-only with a 5" screen face (v7), is being
-> printed. Both are kept as options: see [Head options](#head-options).
+> **Status (2026-11-29):** version 1 is **built and working**: the tilting head (v6) with the OLED mouth and the
+> webcam, on the pan/tilt turret (photos below). A second head, pan-only with a 5" screen face (v7), is
+> assembled and being fitted. Both are kept as options: see [Head options](#head-options).
 
 | Front | Back |
 | --- | --- |
-| ![Piper-Watch v1, front](hardware/cad/docs/build_photos/40_complete_front.jpg) | ![Piper-Watch v1, back](hardware/cad/docs/build_photos/41_complete_back.jpg) |
+| ![Piper-Watch v1, front](hardware/cad/docs/build_photos/archive/40_complete_front.jpg) | ![Piper-Watch v1, back](hardware/cad/docs/build_photos/archive/41_complete_back.jpg) |
 
 *Version 1, finished. The ring that should hide the gap above the skirt (`surround4`) was never printed, so the
 pan hub shows there; head v7's turret top includes that ring.*
@@ -33,12 +33,12 @@ pan hub shows there; head v7's turret top includes that ring.*
 
 | | Option A: tilting head (v6) | Option B: pan-only screen head (v7) |
 | --- | --- | --- |
-| Status | **Built and working** (2026-11) | **In progress**: designed, printing (head_v7 0.2.0) |
+| Status | **Built and working** (2026-11) | **In progress**: head assembled (head_v7 0.7.0) |
 | Moves | pan and tilt (two STS3215) | pan only; the head is fixed to a new turret top |
 | Face | 2.08" OLED mouth + two LED "eyes" | 5" CrowPanel Advanced ESP32-P4 (800 x 480 IPS): drawn eyes and mouth (`firmware/face_p4`) |
 | Camera | webcam board behind the brow | the same webcam board, fixed 4 deg up |
-| Sources | `parts/base_v4.scad` (turret, cowl, tilt linkage, cheeks, ears) + `parts/head_v6.scad` | `parts/head_v7.scad` (turret top, shell, back panel, camera strap), on the same base, pan servo and hub |
-| Run book | [steps 1-5](hardware/cad/docs/build_photos/README.md) | to be written when it is built |
+| Sources | `parts/base_v4.scad` (turret, cowl, tilt linkage, cheeks, ears) + `parts/head_v6.scad` | `parts/head_v7.scad` (turret top, shell with side pods, back panel, camera strap, ear cups), on the same base, pan servo and hub |
+| Run book | [archived run book](hardware/cad/docs/build_photos/archive/README.md) | [steps 1-4](hardware/cad/docs/build_photos/README.md) |
 
 Option A is a complete, proven build and stays in the repository. Option B drops the tilt mechanism to
 give the screen face a simple, clean housing: the screen's drawn eyes can glance up and down instead.

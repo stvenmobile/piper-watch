@@ -9,12 +9,14 @@ parts/base_v4.scad          tub, lid + wall, skirt, pan strap, hub, turret, tilt
 parts/head_v6.scad          OPTION A, built and working: the tilting head (front, back, straps, axle pins), with the
                             OLED mouth and LED eyes, on base_v4's turret, cowl, tilt linkage and cheeks
 parts/head_v7.scad          OPTION B, in progress: the pan-only head for the 5" CrowPanel: turret top (with the ring over
-                            the skirt), shell, back panel, camera strap. Replaces head v6 and the tilt stack; same base
+                            the skirt), shell with side pods, back panel, camera strap, ear cups and socket plugs.
+                            Replaces head v6 and the tilt stack; same base
 parts/lens_flange.scad, parts/oled_washers.scad   small head extras
 parts/prototype/            calibration coupons (tolerances, fit, the servo adapter's holes)
 vitamins/                   simple models of bought parts, for fit checks (crowpanel_p4_5in.scad: the 5" face panel)
 vitamins/models/            vendors' full CAD models (STEP/STL) - kept locally, not committed (see below)
-docs/build_photos/          the assembly run book (README.md), its photos and renders
+docs/build_photos/          the assembly run book (README.md, head v7), its photos and renders; archive/ holds
+                            version 1's (head v6) run book, renders and photos
 concepts/TEST_STAND_LESSONS.md   what the servo test stand taught (design rules for the pan/tilt stack)
 export.sh                   renders every printable part to out/<name>.3mf
 ```
