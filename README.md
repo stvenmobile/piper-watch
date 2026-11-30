@@ -11,7 +11,7 @@ move the head; the Orin drives them directly over USB through a Waveshare bus se
 
 > **Status (2026-11-29):** version 1 is **built and working**: the tilting head (v6) with the OLED mouth and the
 > webcam, on the pan/tilt turret (photos below). A second head, pan-only with a 5" screen face (v7), is
-> assembled and being fitted. Both are kept as options: see [Head options](#head-options).
+> **built and running** (2026-11-29, run book photos 44-48). Both are kept as options: see [Head options](#head-options).
 
 | Front | Back |
 | --- | --- |
@@ -33,7 +33,7 @@ pan hub shows there; head v7's turret top includes that ring.*
 
 | | Option A: tilting head (v6) | Option B: pan-only screen head (v7) |
 | --- | --- | --- |
-| Status | **Built and working** (2026-11) | **In progress**: head assembled (head_v7 0.7.0) |
+| Status | **Built and working** (2026-11) | **Built and running** (2026-11-29, head_v7 0.7.1) |
 | Moves | pan and tilt (two STS3215) | pan only; the head is fixed to a new turret top |
 | Face | 2.08" OLED mouth + two LED "eyes" | 5" CrowPanel Advanced ESP32-P4 (800 x 480 IPS): drawn eyes and mouth (`firmware/face_p4`) |
 | Camera | webcam board behind the brow | the same webcam board, fixed 4 deg up |

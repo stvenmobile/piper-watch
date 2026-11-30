@@ -16,9 +16,9 @@ and kept as option A. Its run book, renders and photos are in [archive/](archive
 | Step | What | Status |
 |---|---|---|
 | 1 | Tub: feet, inserts, Orin, power, button, antennas | ✅ |
-| 2 | Lid with its wall, servo adapter (in its slot) | ✅ |
+| 2 | Lid with its wall, servo adapter | ✅ |
 | 3 | Pan stack: skirt, pan servo, hub, onto the lid | ✅ |
-| 4 | Head v7: turret top, shell, ears, camera, panel, back panel | in progress (photo 42) |
+| 4 | Head v7: turret top, shell, ears, camera, panel, back panel | ✅ (photos 42, 44-48) |
 
 ![Assembly, cutaway](43_render_v7_assembly_cutaway.png)
 *43: the whole robot with head v7, cut through the middle (left, centre) and from the front right. Colours as in the key;
@@ -38,7 +38,7 @@ Only the current version of each part is kept; older versions are in the git his
 | `base_rail_shim_v4.3mf` | 0 or 1 | only for a skirt printed before 2026-11-21 (no stop rails): see step 3.2 |
 | `base_pan_strap_v4.3mf` | 1 | under the pan servo, 2 x M3 |
 | `base_hub_v4.3mf` | 1 | the tube through the pillow block onto the pan servo's horn; the cables' way through the pan joint |
-| `base_adapter_shelf_v4.3mf` | 1 | glue-in L that holds the servo adapter in a slot inside the skirt (step 2) |
+| `base_adapter_shelf_v4.3mf` | 0 | glue-in L for the servo adapter - not used: the adapter is stuck to the pan servo's mount instead (step 2) |
 
 **The head** (source `parts/head_v7.scad`):
 
@@ -84,17 +84,21 @@ the 12 V DC jack, the 19 mm momentary power button (Geekworm T100, LED ring), tw
 
 ## Step 2: lid with its wall, servo adapter ✅
 
-**Part:** `base_lid_v4.3mf` (print 1), `base_adapter_shelf_v4.3mf` (print 1).
-**Hardware:** the Waveshare Bus Servo Adapter (A), M2.5 screws into the tub's eight inserts, M2.5 heat-set inserts in the wall's columns (for the skirt).
+**Part:** `base_lid_v4.3mf` (print 1).
+**Hardware:** the Waveshare Bus Servo Adapter (A), a double-sided adhesive (foam) pad, M2.5 screws into the tub's eight inserts, M2.5 heat-set inserts in the wall's columns (for the skirt).
 
 1. **Inserts** into the wall's insert columns.
 2. **Leads.** The adapter's power and USB leads come up the lid's cable slot from the tub.
 3. **Close.** Lid onto the tub, screws into the eight inserts.
-4. **Servo adapter in a slot** (not on the lid's standoffs: on the first build, with a servo lead plugged in, it stood about 20 mm tall and held the skirt 4 mm high, photo 36).
-   The shelf is a plain upside-down L, 43 wide. Its short leg (15 long) glues under the skirt's plate at the pan servo's horn end (the back), right over the lid's cable slot;
-   the long leg (35 below it) hangs parallel to the end face of the pan servo's sleeve, about 20 mm from it - set the gap by test fit with the board before the glue sets.
-   The board (33 x 43) slides in sideways (open at both sides, the right-angle USB plug out one side), held with a dab of hot glue so it can still come out.
-   Print the long leg flat on the bed, short leg up, no supports.
+4. **Servo adapter on the pan servo's mount** (not on the lid's standoffs: on the first build, with a servo lead plugged in, it stood about 20 mm tall and held the skirt 4 mm high, photo 36).
+   Stick the board on edge to the side of the pan servo's mount (the sleeve end under the skirt's plate) with a double-sided adhesive pad, connectors clear of the lid
+   (photos 46, 47). Simpler than the glue-in shelf (`base_adapter_shelf_v4`, designed but not used) and it can be peeled off. Plug the pan servo's lead in first.
+
+![Servo adapter on the pan servo's mount](46_adapter_on_servo_mount.jpg)
+*46: the skirt from below: the pan servo's mount with its strap and horn, the servo adapter stuck on edge to its side, the pan servo's lead and the white USB-C cable plugged in.*
+
+![The adapter's adhesive pad](47_adapter_adhesive_pad.jpg)
+*47: the adapter peeled back: the adhesive pad on the back of the board; the 12 V leads and the USB-C cable stay plugged in.*
 
 ![Servo adapter board](20_servo_adapter_board.jpg)
 *20: the Waveshare Bus Servo Adapter (A), 33 x 43 mm. Left long edge: two servo connectors and the UART header; right long edge: USB-C, the DC screw terminal and the 9-12.6 V barrel jack. Power goes in on the DC screw terminal.*
@@ -173,5 +177,14 @@ the 12 V DC jack, the 19 mm momentary power button (Geekworm T100, LED ring), tw
 5. **Cables** (camera USB, panel USB-C) down through the floor's opening, which matches the turret top's hole.
 6. **Head onto the turret top:** 4 x M3 x 6 down through the head's floor into the turret top's inserts, driven from inside through the open back.
 7. **Back panel** into the open back, 4 x M3 into the corner bosses.
+
+![Complete, face on](44_v7_complete_face_on.jpg)
+*44: complete: head v7 on the base, the face running (eyes and the neutral mouth), ears in light grey, the C920 in the brow.*
+
+![Complete, front](45_v7_complete_front.jpg)
+*45: complete, screen off: the head 169 mm wide over the pods, the grey turret top over the blue skirt, the black tub.*
+
+![Head and pan stack lifted off the base](48_v7_head_lifted_off_base.jpg)
+*48: the head, turret top and skirt lifted off as one unit (back panel off, lying flat at the right): the lid's wall with the 12 V leads and the USB cable coming up through it, the head's cables (camera, braided panel USB-C) down through the floor's opening.*
 
 **Print notes:** shell front face down, no supports (the back-panel bosses rise on 45 deg gussets; the longest bridge is the floor's cable opening). Matte black or dark grey filament frames the screen best; PLA is fine indoors.
