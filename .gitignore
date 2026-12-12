@@ -61,9 +61,6 @@ hardware/cad/**/*.STEP
 hardware/cad/**/*.STP
 hardware/cad/**/*.STEP
 hardware/cad/**/*.x_t
-hardware/cad/vitamins/models/
+hardware/cad/vitamins/
 
 
-
-# Vendor servo drawings - kept locally, not redistributed
-hardware/cad/vitamins/ST3215-2D/
