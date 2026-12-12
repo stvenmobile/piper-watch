@@ -12,11 +12,14 @@
 // own holes into bosses behind the front wall; its glass rests on the wall's inner face. The camera looks 4 deg up.
 // Width: 160 leaves only 11.5 mm beside the panel's USB-C edge, too little for the right-angle plug in the upper
 // (UART) jack: the head is wider in the middle - a hollow pod each side (ear_style smooth or ribbed) gives it 16 mm
-// past the board's edge. Add-ons: two-step ear cups on the pods, their antenna sockets filled with v7_plug pins.
+// past the board's edge. Add-ons: two-step ear cups on the pods (16 thick), antennas in sockets at the cups' mid-depth.
 // part = "v7_view" | "v7_head" | "v7_back" | "v7_camstrap" | "v7_top" | "v7_ear" | "v7_ball" | "v7_stalk" | "v7_plug"
 //
-// Version 0.7.1 - created 2026-11-26, last modified 2026-11-29
+// Version 0.8.0 - created 2026-11-26, last modified 2026-12-01
 // History:
+//   0.8.0  2026-12-01  Antennas back: ear cups 16 thick (were 9: back step 15, front step 1 for the second colour),
+//                      the antenna socket at the cup's mid-depth - 8 out from the pod's face (was 4: the antennas sat
+//                      too close to the head). Antennas (v7_stalk, v7_ball) shown in v7_view again.
 //   0.7.1  2026-11-29  Header comment brought up to date (pods 16 mm, no antennas). No geometry change.
 //   0.7.0  2026-11-28  Minimal size after the first print (it looked too big): pods 14 mm narrower each side
 //                      (16 mm clear past the board's edge - the plug in hand fits), chin 10 mm shorter
@@ -132,9 +135,9 @@ module head2d(off = 0) offset(r = -off) offset(r = -1.5) offset(delta = 1.5) uni
 // screws sit at y +9 (the right ear's at y -9 keep clear of the plug's space). A 4 mm socket in the cup's top rim
 // takes an antenna stalk: 4 mm rod (dowel, brass, carbon) or the printed v7_stalk, a ball (v7_ball) glued on the tip.
 // The cup's thin front step can be printed in a second colour.
-cup = [[30, 8, 1.5], [20, 1, 0]];             // ear cup steps: diameter, height, top chamfer (back to front)
+cup = [[30, 15, 1.5], [20, 1, 0]];            // ear cup steps: diameter, height, top chamfer (back to front) - 16 thick
 cup_scr = [[-6, -9], [6, -9]];                 // ear screws, cup frame (x = down, y): global y -9, z ear_zc -+ 6
-sock = [4.2, 10];                              // antenna sockets: d, depth
+sock = [4.2, 10];                              // antenna sockets: d, depth - at the cup's mid-depth (sock_z)
 stalk = [3.9, 40];                             // printed stalks: d, length
 plug_d = [3.6, 3.8, 4.0];                      // socket plugs (v7_plug): 3 sizes to try, glue in, end flush with the rim
 ball = [13, 1.5];                              // ball: d, flat cut at the bottom
@@ -142,9 +145,12 @@ module chamf_cyl(d, h, c) union() { cylinder(d = d, h = h - c, $fn = 96); transl
 module cup_local() difference() {                // back face on z = 0, axis +z; "up" is -x
     union() { for (i = [0 : len(cup) - 1]) translate([0, 0, sum_h(i)]) chamf_cyl(cup[i][0], cup[i][1] + 0.01, cup[i][2]); }
     for (p = cup_scr) translate([p[0], p[1], -0.01]) cylinder(d = insert_m3[0], h = insert_m3[1] + 1, $fn = 24);
-    translate([-cup[0][0] / 2 - 1, 0, cup[0][1] / 2]) rotate([0, 90, 0]) cylinder(d = sock[0], h = sock[1] + 1, $fn = 24);   // antenna socket, down from the rim
+    translate([-cup[0][0] / 2 - 1, 0, sock_z]) rotate([0, 90, 0]) cylinder(d = sock[0], h = sock[1] + 1, $fn = 24);   // antenna socket, down from the rim
 }
 function sum_h(i) = i == 0 ? 0 : sum_h(i - 1) + cup[i - 1][1];
+cup_t = sum_h(len(cup));                         // the cup's thickness (16)
+sock_z = cup_t / 2;                              // antenna socket: centred in the cup's thickness (inside the back step)
+assert(sock_z + sock[0] / 2 < cup[0][1] - cup[0][2], "the antenna socket must sit in the back step, below its chamfer");
 module ear_r7() translate([ear_out, 0, ear_zc]) rotate([0, 90, 0]) cup_local();   // right ear, in place
 module ears7() { ear_r7(); rotate([0, 0, 180]) ear_r7(); }
 module ball_local() difference() {               // flat on z = 0, socket up from it
@@ -263,7 +269,11 @@ if (part == "v7_view") {
         color("#2a2d31") head7();
         color("#8a9099") ears7();
         color("#c8a040") for (r = [0, 180]) rotate([0, 0, r]) translate([ear_out + cup[0][1], 0, ear_zc]) rotate([0, 90, 0]) cylinder(d = cup[1][0], h = cup[1][1] + 0.02, $fn = 96);   // the front step, other colour
-        // (antennas dropped 0.7.0: the ears' sockets are filled with v7_plug; v7_stalk / v7_ball stay available)
+        // antennas: a stalk up from each cup's top rim at mid-depth, the ball on its tip (stalk 10 deep in the socket)
+        color("#c8a040") for (r = [0, 180]) rotate([0, 0, r]) translate([ear_out + sock_z, 0, ear_zc + cup[0][0] / 2 + 1 - sock[1]]) {
+            cylinder(d = stalk[0], h = stalk[1], $fn = 24);
+            translate([0, 0, stalk[1] - 6]) ball_local();
+        }
         color("#3a3e44") back7();
         color("#6b8fb5") camstrap7();
         panel7();

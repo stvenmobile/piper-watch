@@ -45,6 +45,7 @@ head_camstrap_v7                parts/head_v7.scad                        v7_cam
 head_ear_v7                     parts/head_v7.scad                        v7_ear
 head_ball_v7                    parts/head_v7.scad                        v7_ball
 head_stalks_v7                  parts/head_v7.scad                        v7_stalk
+head_plugs_v7                   parts/head_v7.scad                        v7_plug
 lens_flange                     parts/lens_flange.scad                    -
 oled_washers_x4                 parts/oled_washers.scad                   -
 prototype/tolerance_coupon      parts/prototype/tolerance_coupon.scad     -

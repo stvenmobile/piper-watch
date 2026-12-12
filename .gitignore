@@ -52,6 +52,7 @@ venv/
 Thumbs.db
 desktop.ini
 hardware/cad/out/
+Claude outputs/
 
 # Third-party CAD models (GrabCAD etc.) - used locally, not redistributed
 hardware/cad/*.zip
